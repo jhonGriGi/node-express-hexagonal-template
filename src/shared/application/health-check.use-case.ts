@@ -1,5 +1,5 @@
 import { inject, injectable } from 'tsyringe'
-import type { ILogger } from '../../shared/domain/logger.interface'
+import type { ILogger } from '@shared/domain/logger.interface'
 
 @injectable()
 export class HealthCheckUseCase {

@@ -3,8 +3,10 @@ import express from 'express'
 import { inject, injectable } from 'tsyringe'
 import type { EntryPoint } from '../entry-point.interface'
 import { entryPointsConfig } from '../../config/entry-points.config'
-import type { HealthCheckUseCase } from '../../shared/application/health-check.use-case'
-import type { ILogger } from '../../shared/domain/logger.interface'
+import type { HealthCheckUseCase } from '@shared/application/health-check.use-case'
+import type { ILogger } from '@shared/domain/logger.interface'
+import { UserController } from '@api/user.controller'
+import { container } from '../../config/di-container'
 
 @injectable()
 export class ApiEntryPoint implements EntryPoint {
@@ -25,6 +27,9 @@ export class ApiEntryPoint implements EntryPoint {
       const result = this.healthCheckUseCase.execute()
       res.status(200).json(result)
     })
+
+    const userController = container.resolve(UserController)
+    this.app.use('/users', userController.router)
   }
 
   async start() {

@@ -4,6 +4,11 @@
         "experimentalDecorators": true,
         "emitDecoratorMetadata": true,
         "baseUrl": "./",
+        "paths": {
+            "@contexts/*": ["src/contexts/*"],
+            "@api/*": ["src/entry-points/api/*"],
+            "@shared/*": ["src/shared/*"]
+        },
         "outDir": "dist",
         "module": "es2015",
         "moduleResolution": "node",
@@ -15,5 +20,6 @@
         "forceConsistentCasingInFileNames": true,
         "skipLibCheck": true
     },
+    "include": ["src/**/*", "tests/**/*"],
     "exclude": ["node_modules"]
 }

@@ -1,5 +1,5 @@
 import pino from 'pino'
-import type { ILogger } from '../domain/logger.interface'
+import type { ILogger } from '@shared/domain/logger.interface'
 import { config } from '../../config/config'
 
 export class PinoLogger implements ILogger {

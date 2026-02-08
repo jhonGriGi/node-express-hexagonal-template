@@ -1,7 +1,7 @@
 import { inject, injectable } from 'tsyringe'
 import type { EntryPoint } from '../entry-point.interface'
 import { entryPointsConfig } from '../../config/entry-points.config'
-import type { HealthCheckUseCase } from '../../shared/application/health-check.use-case'
+import type { HealthCheckUseCase } from '@shared/application/health-check.use-case'
 
 @injectable()
 export class GraphQLEntryPoint implements EntryPoint {

@@ -1,4 +1,4 @@
-import type { ILogger } from '../domain/logger.interface'
+import type { ILogger } from '@shared/domain/logger.interface'
 
 export class LoggerProxy implements ILogger {
   private context: Record<string, any> = {}
