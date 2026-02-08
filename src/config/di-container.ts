@@ -16,8 +16,8 @@ export function setupDependencies() {
   const loggerProxy = new LoggerProxy(pinoLogger)
   container.register('ILogger', { useValue: loggerProxy })
 
-  // Registrar repositorios
-  container.register('UserRepository', { useClass: InMemoryUserRepository })
+  // Registrar repositorios como singleton
+  container.registerSingleton('UserRepository', InMemoryUserRepository)
 
   // Registrar casos de uso
   container.register('HealthCheckUseCase', { useClass: HealthCheckUseCase })

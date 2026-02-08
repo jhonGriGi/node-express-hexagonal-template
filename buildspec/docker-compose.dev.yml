@@ -1,10 +1,9 @@
-version: '3.8'
-
 services:
   app:
     build:
       context: ..
       dockerfile: buildspec/Dockerfile
+      target: build
     ports:
       - "3000:3000"
     environment:
@@ -13,4 +12,4 @@ services:
     volumes:
       - ../src:/app/src
       - ../node_modules:/app/node_modules
-    command: npm run dev
+    command: node dist/index.js

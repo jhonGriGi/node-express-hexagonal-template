@@ -1,43 +1,47 @@
-import { setupDependencies } from './config/di-container'
-import { getEnabledEntryPoints } from './entry-points'
-import type { EntryPoint } from './entry-points/entry-point.interface'
+import 'reflect-metadata'
+import type { Server } from 'node:http'
+import { setupDependencies, container } from './config/di-container'
+import { createApp } from './entry-points/api/app'
+import { config } from './config/config'
+import type { ILogger } from '@shared/domain/logger.interface'
 
-const entryPoints: EntryPoint[] = []
+let server: Server
 
-async function startApplication() {
+async function startServer() {
   try {
-    // Configurar DI container
+    // Configurar DI
     setupDependencies()
 
-    const enabledEntryPoints = getEnabledEntryPoints()
+    const logger = container.resolve<ILogger>('ILogger')
+    const app = createApp()
+    const port = config.entryPoints.api.port
 
-    if (enabledEntryPoints.length === 0) {
-      console.error('No entry points enabled. Check your configuration.')
-      process.exit(1)
-    }
-
-    for (const entryPoint of enabledEntryPoints) {
-      await entryPoint.start()
-      entryPoints.push(entryPoint)
-    }
-
-    console.log('Application started successfully')
+    server = app.listen(port, () => {
+      logger.info(`Server ready at: http://localhost:${port}`)
+    })
   }
   catch (error) {
-    console.error('Failed to start application:', error)
+    console.error('Failed to start server:', error)
     process.exit(1)
   }
 }
 
-async function stopApplication() {
-  console.log('Shutting down gracefully...')
-  for (const entryPoint of entryPoints) {
-    await entryPoint.stop()
+async function stopServer() {
+  const logger = container.resolve<ILogger>('ILogger')
+  logger.info('Shutting down gracefully...')
+  
+  if (server) {
+    server.close(() => {
+      logger.info('Server stopped')
+      process.exit(0)
+    })
   }
-  process.exit(0)
+  else {
+    process.exit(0)
+  }
 }
 
-process.on('SIGTERM', stopApplication)
-process.on('SIGINT', stopApplication)
+process.on('SIGTERM', stopServer)
+process.on('SIGINT', stopServer)
 
-startApplication()
+startServer()

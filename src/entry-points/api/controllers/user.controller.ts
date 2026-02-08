@@ -6,6 +6,7 @@ import { GetUserUseCase } from '@contexts/user/application/get-user'
 import { GetAllUsersUseCase } from '@contexts/user/application/get-all-users'
 import { UpdateUserUseCase } from '@contexts/user/application/update-user'
 import { DeleteUserUseCase } from '@contexts/user/application/delete-user'
+import { asyncHandler } from '../middlewares/async-handler'
 
 @injectable()
 export class UserController {
@@ -23,11 +24,11 @@ export class UserController {
   }
 
   private setupRoutes() {
-    this.router.post('/', this.create.bind(this))
-    this.router.get('/', this.getAll.bind(this))
-    this.router.get('/:id', this.getById.bind(this))
-    this.router.put('/:id', this.update.bind(this))
-    this.router.delete('/:id', this.delete.bind(this))
+    this.router.post('/', asyncHandler(this.create.bind(this)))
+    this.router.get('/', asyncHandler(this.getAll.bind(this)))
+    this.router.get('/:id', asyncHandler(this.getById.bind(this)))
+    this.router.put('/:id', asyncHandler(this.update.bind(this)))
+    this.router.delete('/:id', asyncHandler(this.delete.bind(this)))
   }
 
   private async create(req: Request, res: Response) {
@@ -43,23 +44,17 @@ export class UserController {
 
   private async getById(req: Request, res: Response) {
     const user = await this.getUser.execute(req.params.id as string)
-    if (!user)
-      return res.status(404).json({ error: 'User not found' })
     res.json(user)
   }
 
   private async update(req: Request, res: Response) {
     const { name, email } = req.body
     const user = await this.updateUser.execute(req.params.id as string, name, email)
-    if (!user)
-      return res.status(404).json({ error: 'User not found' })
     res.json(user)
   }
 
   private async delete(req: Request, res: Response) {
-    const deleted = await this.deleteUser.execute(req.params.id as string)
-    if (!deleted)
-      return res.status(404).json({ error: 'User not found' })
+    await this.deleteUser.execute(req.params.id as string)
     res.status(204).send()
   }
 }

@@ -9,7 +9,9 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "compile": "tsc",
-    "build": "esbuild src/index.ts --bundle --outfile=dist/index.js --minify"
+    "build": "esbuild src/index.ts --bundle --outfile=dist/index.js --minify --platform=node --packages=external",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js"
   },
   "keywords": [
     "archetype",
@@ -31,6 +33,7 @@
     "safe-json-stringify": "1.2.0",
     "ts-jest": "29.4.6",
     "ts-node": "10.9.2",
+    "tsx": "4.21.0",
     "typescript": "5.9.3",
     "zod": "4.3.6"
   },
