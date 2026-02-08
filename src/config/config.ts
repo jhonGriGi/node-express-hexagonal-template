@@ -1,14 +1,14 @@
 export const config = {
-  env: process.env.NODE_ENV || 'development',
-  
-  logger: {
-    level: process.env.LOG_LEVEL || 'info',
-  },
+    env: globalThis.process.env.NODE_ENV || 'development',
 
-  entryPoints: {
-    api: {
-      enabled: true,
-      port: Number(process.env.PORT) || 3000,
+    logger: {
+        level: globalThis.process.env.LOG_LEVEL || 'info',
     },
-  },
-} as const
+
+    entryPoints: {
+        api: {
+            enabled: true,
+            port: Number(globalThis.process.env.PORT) || 3000,
+        },
+    },
+} as const;

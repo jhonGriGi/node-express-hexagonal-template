@@ -1,46 +1,47 @@
 {
-  "name": "container-node-archetype",
-  "version": "1.0.0",
-  "description": "archetype for node api with hexagonal architecture and DDD",
-  "main": "index.ts",
-  "scripts": {
-    "test": "jest",
-    "test:coverage": "jest --coverage",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
-    "compile": "tsc",
-    "build": "esbuild src/index.ts --bundle --outfile=dist/index.js --minify --platform=node --packages=external",
-    "dev": "tsx watch src/index.ts",
-    "start": "node dist/index.js"
-  },
-  "keywords": [
-    "archetype",
-    "clean",
-    "architecture",
-    "DDD"
-  ],
-  "author": "Jhon Darwin Grisales Giraldo",
-  "license": "MIT",
-  "devDependencies": {
-    "@antfu/eslint-config": "7.3.0",
-    "@jest/globals": "30.2.0",
-    "@types/express": "5.0.6",
-    "@types/jest": "30.0.0",
-    "@types/node": "25.2.2",
-    "@types/safe-json-stringify": "1.1.5",
-    "esbuild": "0.27.3",
-    "jest": "30.2.0",
-    "safe-json-stringify": "1.2.0",
-    "ts-jest": "29.4.6",
-    "ts-node": "10.9.2",
-    "tsx": "4.21.0",
-    "typescript": "5.9.3",
-    "zod": "4.3.6"
-  },
-  "dependencies": {
-    "express": "5.2.1",
-    "node-dependency-injection": "^3.2.6",
-    "pino": "^10.3.0",
-    "pino-pretty": "^13.1.3"
-  }
+    "name": "container-node-archetype",
+    "version": "1.0.0",
+    "description": "archetype for node api with hexagonal architecture and DDD",
+    "author": "Jhon Darwin Grisales Giraldo",
+    "license": "MIT",
+    "keywords": [
+        "archetype",
+        "clean",
+        "architecture",
+        "DDD"
+    ],
+    "main": "index.ts",
+    "scripts": {
+        "test": "jest",
+        "test:coverage": "jest --coverage",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "compile": "tsc",
+        "build": "esbuild src/index.ts --bundle --outfile=dist/index.js --minify --platform=node --packages=external",
+        "dev": "tsx watch src/index.ts",
+        "start": "node dist/index.js"
+    },
+    "dependencies": {
+        "express": "5.2.1",
+        "node-dependency-injection": "^3.2.6",
+        "pino": "^10.3.0",
+        "pino-pretty": "^13.1.3"
+    },
+    "devDependencies": {
+        "@antfu/eslint-config": "7.3.0",
+        "@jest/globals": "30.2.0",
+        "@types/express": "5.0.6",
+        "@types/jest": "30.0.0",
+        "@types/node": "25.2.2",
+        "@types/safe-json-stringify": "1.1.5",
+        "esbuild": "0.27.3",
+        "eslint-plugin-format": "^1.4.0",
+        "jest": "30.2.0",
+        "safe-json-stringify": "1.2.0",
+        "ts-jest": "29.4.6",
+        "ts-node": "10.9.2",
+        "tsx": "4.21.0",
+        "typescript": "5.9.3",
+        "zod": "4.3.6"
+    }
 }

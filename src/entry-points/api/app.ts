@@ -1,25 +1,25 @@
-import express from 'express'
-import { container } from '@config/di-container'
-import { errorHandler } from './middlewares/error-handler'
+import { container } from '@config/di-container';
+import express from 'express';
+import { errorHandler } from './middlewares/error-handler';
 
 export function createApp() {
-  const app = express()
+    const app = express();
 
-  // Middlewares
-  app.use(express.json())
-  app.use(express.urlencoded({ extended: true }))
+    // Middlewares
+    app.use(express.json());
+    app.use(express.urlencoded({ extended: true }));
 
-  // Health check
-  app.get('/health', (req, res) => {
-    res.json({ status: 'ok', timestamp: new Date().toISOString() })
-  })
+    // Health check
+    app.get('/health', (req, res) => {
+        res.json({ status: 'ok', timestamp: new Date().toISOString() });
+    });
 
-  // Routes
-  const userController = container.get('UserController')
-  app.use('/api/users', userController.router)
+    // Routes
+    const userController = container.get('UserController');
+    app.use('/api/users', userController.router);
 
-  // Error handler (debe ir al final)
-  app.use(errorHandler)
+    // Error handler (debe ir al final)
+    app.use(errorHandler);
 
-  return app
+    return app;
 }

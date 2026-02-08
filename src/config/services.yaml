@@ -1,48 +1,48 @@
 services:
-  # Logger
-  PinoLogger:
-    class: ../shared/infrastructure/pino-logger
-    
-  ILogger:
-    class: ../shared/infrastructure/logger-proxy
-    arguments: ['@PinoLogger']
+    # Logger
+    PinoLogger:
+        class: ../shared/infrastructure/pino-logger
 
-  # Repositories
-  UserRepository:
-    class: ../contexts/user/infrastructure/in-memory-user.repository
-    shared: true
+    ILogger:
+        class: ../shared/infrastructure/logger-proxy
+        arguments: ['@PinoLogger']
 
-  # Use Cases
-  HealthCheckUseCase:
-    class: ../shared/application/health-check.use-case
-    arguments: ['@ILogger']
+    # Repositories
+    UserRepository:
+        class: ../contexts/user/infrastructure/in-memory-user.repository
+        shared: true
 
-  ICreateUserUseCase:
-    class: ../contexts/user/application/create-user
-    arguments: ['@UserRepository', '@ILogger']
+    # Use Cases
+    HealthCheckUseCase:
+        class: ../shared/application/health-check.use-case
+        arguments: ['@ILogger']
 
-  IGetUserUseCase:
-    class: ../contexts/user/application/get-user
-    arguments: ['@UserRepository']
+    ICreateUserUseCase:
+        class: ../contexts/user/application/create-user
+        arguments: ['@UserRepository', '@ILogger']
 
-  IGetAllUsersUseCase:
-    class: ../contexts/user/application/get-all-users
-    arguments: ['@UserRepository']
+    IGetUserUseCase:
+        class: ../contexts/user/application/get-user
+        arguments: ['@UserRepository']
 
-  IUpdateUserUseCase:
-    class: ../contexts/user/application/update-user
-    arguments: ['@UserRepository', '@ILogger']
+    IGetAllUsersUseCase:
+        class: ../contexts/user/application/get-all-users
+        arguments: ['@UserRepository']
 
-  IDeleteUserUseCase:
-    class: ../contexts/user/application/delete-user
-    arguments: ['@UserRepository', '@ILogger']
+    IUpdateUserUseCase:
+        class: ../contexts/user/application/update-user
+        arguments: ['@UserRepository', '@ILogger']
 
-  # Controllers
-  UserController:
-    class: ../entry-points/api/controllers/user.controller
-    arguments:
-      - '@ICreateUserUseCase'
-      - '@IGetUserUseCase'
-      - '@IGetAllUsersUseCase'
-      - '@IUpdateUserUseCase'
-      - '@IDeleteUserUseCase'
+    IDeleteUserUseCase:
+        class: ../contexts/user/application/delete-user
+        arguments: ['@UserRepository', '@ILogger']
+
+    # Controllers
+    UserController:
+        class: ../entry-points/api/controllers/user.controller
+        arguments:
+            -   '@ICreateUserUseCase'
+            -   '@IGetUserUseCase'
+            -   '@IGetAllUsersUseCase'
+            -   '@IUpdateUserUseCase'
+            -   '@IDeleteUserUseCase'
