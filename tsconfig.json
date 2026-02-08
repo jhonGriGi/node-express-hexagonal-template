@@ -1,0 +1,19 @@
+{
+    "compilerOptions": {
+        "target": "es2020",
+        "experimentalDecorators": true,
+        "emitDecoratorMetadata": true,
+        "baseUrl": "./",
+        "outDir": "dist",
+        "module": "es2015",
+        "moduleResolution": "node",
+        "strict": true,
+        "noEmit": true,
+        "preserveConstEnums": true,
+        "sourceMap": false,
+        "esModuleInterop": true,
+        "forceConsistentCasingInFileNames": true,
+        "skipLibCheck": true
+    },
+    "exclude": ["node_modules"]
+}
