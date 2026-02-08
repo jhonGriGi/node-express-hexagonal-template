@@ -1,8 +1,6 @@
-import { injectable } from 'tsyringe'
 import type { UserRepository } from '@contexts/user/domain/user.repository'
 import { User } from '@contexts/user/domain/user.entity'
 
-@injectable()
 export class InMemoryUserRepository implements UserRepository {
   private users: User[] = []
   private idCounter = 1

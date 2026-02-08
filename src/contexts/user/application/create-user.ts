@@ -1,13 +1,12 @@
-import { inject, injectable } from 'tsyringe'
 import type { UserRepository } from '@contexts/user/domain/user.repository'
 import type { User } from '@contexts/user/domain/user.entity'
 import type { ILogger } from '@shared/domain/logger.interface'
+import type { ICreateUserUseCase } from './user-use-cases.interface'
 
-@injectable()
-export class CreateUserUseCase {
+export class CreateUserUseCase implements ICreateUserUseCase {
   constructor(
-    @inject('UserRepository') private userRepository: UserRepository,
-    @inject('ILogger') private logger: ILogger,
+    private userRepository: UserRepository,
+    private logger: ILogger,
   ) {}
 
   async execute(name: string, email: string): Promise<User> {

@@ -1,23 +1,23 @@
 import type { Request, Response, Router } from 'express'
 import { Router as createRouter } from 'express'
-import { inject, injectable } from 'tsyringe'
-import { CreateUserUseCase } from '@contexts/user/application/create-user'
-import { GetUserUseCase } from '@contexts/user/application/get-user'
-import { GetAllUsersUseCase } from '@contexts/user/application/get-all-users'
-import { UpdateUserUseCase } from '@contexts/user/application/update-user'
-import { DeleteUserUseCase } from '@contexts/user/application/delete-user'
+import type {
+  ICreateUserUseCase,
+  IGetUserUseCase,
+  IGetAllUsersUseCase,
+  IUpdateUserUseCase,
+  IDeleteUserUseCase,
+} from '@contexts/user/application/user-use-cases.interface'
 import { asyncHandler } from '../middlewares/async-handler'
 
-@injectable()
 export class UserController {
   public router: Router
 
   constructor(
-    @inject('CreateUserUseCase') private createUser: CreateUserUseCase,
-    @inject('GetUserUseCase') private getUser: GetUserUseCase,
-    @inject('GetAllUsersUseCase') private getAllUsers: GetAllUsersUseCase,
-    @inject('UpdateUserUseCase') private updateUser: UpdateUserUseCase,
-    @inject('DeleteUserUseCase') private deleteUser: DeleteUserUseCase,
+    private createUser: ICreateUserUseCase,
+    private getUser: IGetUserUseCase,
+    private getAllUsers: IGetAllUsersUseCase,
+    private updateUser: IUpdateUserUseCase,
+    private deleteUser: IDeleteUserUseCase,
   ) {
     this.router = createRouter()
     this.setupRoutes()

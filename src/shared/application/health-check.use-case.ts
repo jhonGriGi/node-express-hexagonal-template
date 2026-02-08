@@ -1,10 +1,8 @@
-import { inject, injectable } from 'tsyringe'
 import type { ILogger } from '@shared/domain/logger.interface'
 
-@injectable()
 export class HealthCheckUseCase {
   constructor(
-    @inject('ILogger') private logger: ILogger,
+    private logger: ILogger,
   ) {}
 
   execute(): { status: string, timestamp: string } {

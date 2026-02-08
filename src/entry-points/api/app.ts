@@ -1,6 +1,5 @@
 import express from 'express'
-import { container } from '../../config/di-container'
-import { UserController } from './controllers/user.controller'
+import { container } from '@config/di-container'
 import { errorHandler } from './middlewares/error-handler'
 
 export function createApp() {
@@ -16,7 +15,7 @@ export function createApp() {
   })
 
   // Routes
-  const userController = container.resolve(UserController)
+  const userController = container.get('UserController')
   app.use('/api/users', userController.router)
 
   // Error handler (debe ir al final)

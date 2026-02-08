@@ -1,0 +1,48 @@
+services:
+  # Logger
+  PinoLogger:
+    class: ../shared/infrastructure/pino-logger
+    
+  ILogger:
+    class: ../shared/infrastructure/logger-proxy
+    arguments: ['@PinoLogger']
+
+  # Repositories
+  UserRepository:
+    class: ../contexts/user/infrastructure/in-memory-user.repository
+    shared: true
+
+  # Use Cases
+  HealthCheckUseCase:
+    class: ../shared/application/health-check.use-case
+    arguments: ['@ILogger']
+
+  CreateUserUseCase:
+    class: ../contexts/user/application/create-user
+    arguments: ['@UserRepository', '@ILogger']
+
+  GetUserUseCase:
+    class: ../contexts/user/application/get-user
+    arguments: ['@UserRepository']
+
+  GetAllUsersUseCase:
+    class: ../contexts/user/application/get-all-users
+    arguments: ['@UserRepository']
+
+  UpdateUserUseCase:
+    class: ../contexts/user/application/update-user
+    arguments: ['@UserRepository', '@ILogger']
+
+  DeleteUserUseCase:
+    class: ../contexts/user/application/delete-user
+    arguments: ['@UserRepository', '@ILogger']
+
+  # Controllers
+  UserController:
+    class: ../entry-points/api/controllers/user.controller
+    arguments:
+      - '@CreateUserUseCase'
+      - '@GetUserUseCase'
+      - '@GetAllUsersUseCase'
+      - '@UpdateUserUseCase'
+      - '@DeleteUserUseCase'

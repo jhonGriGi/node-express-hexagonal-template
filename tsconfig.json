@@ -1,16 +1,15 @@
 {
     "compilerOptions": {
         "target": "es2020",
-        "experimentalDecorators": true,
-        "emitDecoratorMetadata": true,
         "baseUrl": "./",
         "paths": {
             "@contexts/*": ["src/contexts/*"],
             "@api/*": ["src/entry-points/api/*"],
-            "@shared/*": ["src/shared/*"]
+            "@shared/*": ["src/shared/*"],
+            "@config/*": ["src/config/*"]
         },
         "outDir": "dist",
-        "module": "es2015",
+        "module": "esnext",
         "moduleResolution": "node",
         "strict": true,
         "noEmit": true,

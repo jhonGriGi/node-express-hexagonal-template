@@ -1,18 +1,14 @@
-import 'reflect-metadata'
 import type { Server } from 'node:http'
-import { setupDependencies, container } from './config/di-container'
+import { container } from '@config/di-container'
 import { createApp } from './entry-points/api/app'
-import { config } from './config/config'
+import { config } from '@config/config'
 import type { ILogger } from '@shared/domain/logger.interface'
 
 let server: Server
 
 async function startServer() {
   try {
-    // Configurar DI
-    setupDependencies()
-
-    const logger = container.resolve<ILogger>('ILogger')
+    const logger = container.get<ILogger>('ILogger')
     const app = createApp()
     const port = config.entryPoints.api.port
 
@@ -27,7 +23,7 @@ async function startServer() {
 }
 
 async function stopServer() {
-  const logger = container.resolve<ILogger>('ILogger')
+  const logger = container.get<ILogger>('ILogger')
   logger.info('Shutting down gracefully...')
   
   if (server) {
